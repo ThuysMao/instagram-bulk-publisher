@@ -1,0 +1,76 @@
+# Instagram Bulk Publisher (Windows Desktop v0.4.8)
+
+Phát triển bởi **ThuysMao** • Website: [thuysmao.com](https://thuysmao.com) • Copyright © 2026 ThuysMao.
+
+Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đa thị trường, lên lịch (cả trên máy lẫn **Cloud 24/7 tắt máy vẫn đăng**) và tự động đăng bài hàng loạt (**tối đa 100 bài/chiến dịch**) lên **nhiều tài khoản Instagram Professional cùng lúc** qua **API chính thức của Meta**.
+
+---
+
+## Tính năng chính
+- **Tauri 2 + Rust Backend + SQLite WAL:** Dung lượng nhẹ, tiêu thụ RAM thấp, tách nhỏ từng trang (`React.lazy` + `Suspense`) mở app siêu nhanh, giao diện **co giãn chuẩn từ `1024×700` đến `1920px+`** (căn giữa cân đối, không chèn ép hay trống trải), thu nhỏ xuống System Tray vẫn chạy lịch nền.
+- **Lịch Đám mây 24/7 Pro (Tắt máy vẫn tự đăng):** Công tắc **Tự đẩy lên Cloud luôn khi bấm Áp dụng lịch**, hỗ trợ **Reels nặng tối đa 300 MB** qua R2 Multipart Upload (`10 MiB`/phần), **Dời lịch** & **Thử lại** trực tiếp trên bảng Cloud, mã hóa token **AES-256-GCM** và tự xóa token + file R2 ngay sau khi đăng xong hoặc hủy.
+- **Dịch đa thị trường & Bán hàng Indonesia (`VI → ID / EN / TH / MS`):**
+  - Đóng gói nhiều dòng thông minh (`MyMemory` 420B, `Google Cloud v2` 4.500B, `LibreTranslate` 4.000B, `AI` 10.000B), bộ nhớ đệm chunk, retry tự động, thanh tiến trình trực tiếp, cảnh báo vượt giới hạn 2.200 ký tự Instagram.
+  - **Từ điển thuật ngữ bán hàng (Glossary)** cài sẵn (`freeship → gratis ongkir`, `chốt đơn → checkout sekarang`, `ib shop → DM admin`), tùy chọn phân biệt hoa/thường (`Aa`) và phạm vi ngôn ngữ.
+  - **1 bài Việt → Tự tạo thêm bản dịch song song** ngay khi **Tạo bài** hoặc **Tạo hàng loạt**.
+  - Dịch tách nhánh **Spintax `{A|B}`** (cả phẳng lẫn lồng nhau, giữ nguyên `{index}`, `#hashtag`, `@mention`, URL) trên **mọi engine** kể cả bản miễn phí.
+  - Dùng chuẩn mã ISO **`ms`** cho tiếng Malaysia (Malay), kèm preset 1 bấm cho **OpenAI / Google Gemini / Groq / Ollama (Local)**.
+- **Đa tài khoản, Nhóm tài khoản & 2 Phương án kết nối (`FB / BM` & `IG Độc lập`):**
+  - **Phương án 1:** Kết nối IG đã gắn **Facebook Page / Business Manager** (1-Click Relay, OAuth thủ công hoặc System User Token BM).
+  - **Phương án 2:** Kết nối **IG Creator/Business Độc lập** không cần Facebook Page hay BM (1-Click Instagram Relay hoặc dán trực tiếp token `IGAA...`).
+  - **Nhóm / Thẻ tài khoản (`Account Groups`):** Gom nhóm theo thị trường (`Team VN`, `Team Indo`, `Reels Test`) để tích chọn cả nhóm trong **1 bấm**.
+  - Lưu bảo mật token tách biệt từng kênh trong **Windows Credential Manager**.
+- **Quản lý bài đăng, Bình luận đầu & Ảnh bìa Reels:**
+  - Tối đa **100 bài/chiến dịch** (không chặn hay hiển thị hạn mức `X/100` cục bộ trong app; nếu máy chủ Meta trả mã `2207042`, app báo rõ lỗi gốc).
+  - Hỗ trợ `IMAGE`, `REELS`, `CAROUSEL` (tối đa 10 tệp), **tự đăng bình luận đầu tiên (`first_comment`)** trên cả máy và Cloud, **chọn ảnh bìa Reels (`cover_url` / `thumb_offset`) có thanh kéo xem trước frame video trực tiếp** ở **Tạo bài / Sửa bài / Tạo hàng loạt**, **Kho Hashtag theo thị trường (`VN`/`ID`/`GLOBAL`)**, biến thể `{A|B}` & `{index}`, và xem trước đúng `@username` thật.
+- **Lịch trực quan Tuần / Tháng & Instagram Insights:**
+  - Kéo-thả thẻ bài sang ngày khác trên **Lịch trực quan (Tuần / Tháng)** để dời lịch tức thì (giữ nguyên giờ đăng cũ).
+  - Thẻ **Instagram Insights** ngay trên **Tổng quan** kéo `views`, `reach`, `likes`, `comments`, `saved`, `shares` từ Meta Graph API v21+ (tự fallback sang `likes`/`comments` nếu chưa có quyền `instagram_manage_insights`).
+- **Thư viện ảnh/video & Tự báo cập nhật:**
+  - Phân tích `JPG`, `JPEG`, `PNG`, `MP4`, `MOV` bằng Rust (`image` + ISO BMFF MP4 parser), sinh thumbnail nội bộ, thay media không mất caption.
+  - **In-app Update Checker** tự kiểm tra tag mới nhất trên GitHub Releases khi mở app (qua lệnh Rust giữ nguyên CSP chặt).
+- **Trung tâm đăng bài & Chế độ an toàn (Safe Mode):**
+  - Chạy **Kiểm tra thử** trước khi đăng thật; bật/tắt **Chế độ an toàn** tự giãn **90–180 giây/bài** (hoặc tắt để tự chỉnh từ `0` giây); hỗ trợ **Bắt đầu / Tạm dừng / Tiếp tục / Dừng hẳn / Thử lại bài lỗi**, idempotency chống đăng trùng, xuất báo cáo CSV/JSON.
+- **Đa ngôn ngữ & Giao diện Sáng/Tối:** **Tiếng Việt**, **English**, **Русский**, **简体中文** (kèm cờ quốc gia trong Cài đặt).
+
+---
+
+## Hướng dẫn cài đặt (Người dùng cuối)
+1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v0.4.8`)**:
+   - `instagram-bulk-publisher.exe` (chạy trực tiếp không cần cài đặt).
+   - `Instagram.Bulk.Publisher_0.4.8_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
+   - `Instagram.Bulk.Publisher_0.4.8_x64_en-US.msi` (bộ cài đặt MSI).
+2. Không cần cài Node.js, Rust hay bất kỳ công cụ lập trình nào.
+
+---
+
+## Hướng dẫn sử dụng nhanh
+Xem toàn bộ hướng dẫn từng bước bằng tiếng Việt tại: [HUONG_DAN_SU_DUNG.md](HUONG_DAN_SU_DUNG.md).
+
+### 1. Kết nối Instagram & Nhóm tài khoản
+- Mở **Tổng quan** hoặc **Cài đặt** → chọn **Phương án 1 (`FB / BM`)** hoặc **Phương án 2 (`IG Độc lập`)**.
+- Vào **Cài đặt → Nhóm / Thẻ tài khoản** để gom nhóm các `@username` theo thị trường (`Team VN`, `Team Indo`...) phục vụ tích chọn 1 bấm.
+
+### 2. Dịch đa thị trường (`VI → ID / EN / TH / MS`)
+- Vào **Dịch VI → ID** để dịch đơn (`Ctrl+Enter`) hoặc hàng loạt tối đa 50 đoạn (ngăn cách bằng `---` hoặc dòng trống).
+- Chỉnh **Từ điển thuật ngữ bán hàng (Glossary)** và **Kho Hashtag thị trường (`VN`/`ID`/`GLOBAL`)** trong **Cài đặt**.
+- Khi **Tạo bài** hoặc **Thêm nhiều bài hàng loạt**, tích **Tự tạo thêm bản dịch song song** để tạo kèm bản dịch cho kênh nước ngoài.
+
+### 3. Đăng ngay (Instant Publishing)
+1. Chọn các bài từ **Quản lý bài đăng** (1–100 bài) hoặc vào thẳng **Trung tâm đăng bài**.
+2. Bấm **Kiểm tra thử** để mô phỏng lỗi media, độ dài caption, hashtag và kết nối.
+3. Giữ **Chế độ an toàn** **Bật** (`90–180 giây/bài`) hoặc tắt để tùy chỉnh thời gian nghỉ, rồi nhấn **Bắt đầu đăng bài**.
+
+### 4. Lên lịch tự động (Trên máy & Cloud 24/7)
+1. Vào **Lên lịch đăng → Lên lịch hàng loạt** (chọn 1–100 bài, giờ bắt đầu, khoảng cách, giờ nghỉ, ngày nghỉ).
+2. Bật công tắc **Tự đẩy lên Cloud luôn khi bấm Áp dụng lịch** (cần đã dán `SCHEDULER_API_KEY` trong **Cài đặt → Lịch Đám mây 24/7**) để tắt máy Windows vẫn tự đăng đúng giờ.
+3. Dùng tab **Lịch trực quan (Tuần / Tháng)** để kéo-thả đổi ngày nhanh, và tab **Lịch Đám mây** để dời lịch, thử lại hoặc hủy bài trên Cloud.
+
+### 5. Sao lưu & Phục hồi dữ liệu
+- Vào **Cài đặt → Sao lưu & Phục hồi dữ liệu** để xuất/phục hồi snapshot SQLite `.sqlite` (không xuất mã bí mật; đổi máy mới chỉ cần đăng nhập lại 1 lần).
+
+### 6. Tài liệu chi tiết khác
+- Cấu hình Meta API & Media Adapter: [docs/META_API_SETUP.md](docs/META_API_SETUP.md) • [config.example.json](config.example.json)
+- Lịch sử thay đổi chi tiết: [CHANGELOG.md](CHANGELOG.md)
+
+---

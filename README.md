@@ -1,4 +1,4 @@
-# Instagram Bulk Publisher (Windows Desktop v1.6.4)
+# Instagram Bulk Publisher (Windows Desktop v1.7.0)
 
 Phát triển bởi **ThuysMao** • Website: [thuysmao.com](https://thuysmao.com) • Copyright © 2026 ThuysMao.
 
@@ -7,6 +7,9 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Tính năng chính
+- **Xóa bài đã đăng cả trong ứng dụng lẫn trên Instagram (`v1.7.0`):**
+  - Bấm biểu tượng thùng rác trên bài `Đã đăng` ở **Quản lý bài đăng** hoặc **Trung tâm đăng bài** để mở hộp thoại chọn **Xóa cả trên Instagram & app** (`DELETE /{ig-media-id}`), **Chỉ xóa trong app** (Thùng rác), hoặc **Mở trên Instagram**.
+  - **Yêu cầu từ Meta API:** chỉ hỗ trợ tài khoản **`FB / BM` (`FACEBOOK_LOGIN`)** đã cấp quyền **`instagram_manage_contents`** (tài khoản `IG Độc lập` và bài đang chạy quảng cáo chưa xóa được qua API). Nếu token cũ chưa có quyền, app giữ nguyên bài trong ứng dụng, báo rõ hướng dẫn cấp lại quyền & kèm nút mở bài trên Instagram để xóa tay.
 - **Sắp xếp lại thanh điều hướng (`v1.6.4`):** chuyển **Dịch Việt → Indo** và **Thư viện ảnh & video** xuống dưới **Lên lịch đăng** và **Trung tâm đăng bài** (đồng bộ cả menu tìm nhanh `Ctrl+K`).
 - **Nút "Đăng ngay" trên từng bài viết (`v1.6.3`):**
   - Thêm nút **Đăng ngay** trực tiếp trên mỗi dòng bài chưa đăng ở **Quản lý bài đăng**, **Trung tâm đăng bài** và **Lên lịch đăng → Lên lịch từng bài** để xuất bản tức thì (không chờ nghỉ Safe Mode) kèm cập nhật trạng thái trực tiếp theo thời gian thực.
@@ -92,10 +95,10 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Hướng dẫn cài đặt (Người dùng cuối)
-1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.6.4`)**:
+1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.7.0`)**:
    - `instagram-bulk-publisher.exe` (chạy trực tiếp không cần cài đặt).
-   - `Instagram.Bulk.Publisher_1.6.4_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
-   - `Instagram.Bulk.Publisher_1.6.4_x64_en-US.msi` (bộ cài đặt MSI).
+   - `Instagram.Bulk.Publisher_1.7.0_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
+   - `Instagram.Bulk.Publisher_1.7.0_x64_en-US.msi` (bộ cài đặt MSI).
 2. Không cần cài Node.js, Rust hay bất kỳ công cụ lập trình nào.
 
 ---

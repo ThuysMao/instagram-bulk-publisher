@@ -1,4 +1,4 @@
-# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.6.4)
+# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.7.0)
 
 **Phát triển bởi:** ThuysMao ([thuysmao.com](https://thuysmao.com)) • Copyright © 2026 ThuysMao. All rights reserved.
 
@@ -7,6 +7,9 @@
 ---
 
 ## Cập nhật nổi bật gần đây
+- **v1.7.0 — Xóa bài đăng ngay trên ứng dụng (xóa luôn cả trên Instagram):**
+  - Với các bài `Đã đăng` có `IG Media ID`, bấm nút thùng rác trong **Quản lý bài đăng** hoặc **Trung tâm đăng bài** để chọn: **Xóa cả trên Instagram & app**, **Chỉ xóa trong app**, hoặc **Mở trên Instagram**.
+  - Lưu ý từ Meta API: xóa trên Instagram là vĩnh viễn, chỉ hỗ trợ tài khoản **`FB / BM`** có quyền **`instagram_manage_contents`** (token cũ cần đăng nhập lại sau khi bật quyền trong Meta App), không hỗ trợ `IG Độc lập` và bài đang chạy quảng cáo. Nếu Meta từ chối xóa, ứng dụng vẫn giữ nguyên bản ghi và báo rõ lỗi kèm nút **Mở trên Instagram**.
 - **v1.6.4 — Sắp xếp lại thứ tự menu bên trái:** đưa **Dịch Việt → Indo** và **Thư viện ảnh & video** xuống dưới **Lên lịch đăng** và **Trung tâm đăng bài** (đồng bộ luôn thứ tự trong `Ctrl+K`).
 - **v1.6.3 — Nút "Đăng ngay" trên từng bài viết:**
   - Bổ sung nút **Đăng ngay** trực tiếp trên mỗi bài chưa đăng tại **Quản lý bài đăng**, **Trung tâm đăng bài** và **Lên lịch đăng → Lên lịch từng bài** để đăng lập tức (bỏ qua thời gian chờ Safe Mode giữa bài) và tự động cập nhật trạng thái theo thời gian thực.
@@ -170,6 +173,7 @@ Vào **Cài đặt → Dịch thuật**:
 ## Phần 5: Kiểm tra thử → Đăng ngay (Trung tâm đăng bài)
 
 - **Đăng lẻ 1 bài luôn:** ở bất kỳ màn hình nào trong **Quản lý bài đăng**, **Trung tâm đăng bài** hoặc **Lên lịch đăng → Lên lịch từng bài**, bấm trực tiếp nút **Đăng ngay** cạnh bài viết cần xuất bản — bài sẽ chạy ngay lập tức (0 giây chờ) và ghi log từng bước vào **Nhật ký thực thi**.
+- **Xóa bài đã đăng trên Instagram (`v1.7.0`):** bấm biểu tượng **Thùng rác** cạnh bài `Đã đăng` trong **Quản lý bài đăng** hoặc **Trung tâm đăng bài** → chọn **Xóa cả trên Instagram & app** (yêu cầu tài khoản `FB / BM` có quyền `instagram_manage_contents`; nếu thiếu quyền có thể bấm **Mở trên Instagram** để xóa thủ công hoặc **Chỉ xóa trong app**).
 
 1. **Đăng hàng loạt:** chọn các bài từ **Quản lý bài đăng** (tối đa **100 bài/chiến dịch**) → bấm **Chuyển sang Trung tâm đăng bài**.
 2. Bấm **Kiểm tra thử** để mô phỏng lỗi tệp media, độ dài caption (≤ 2.200 ký tự), hashtag (≤ 30), kết nối tài khoản và máy chủ trung chuyển (ứng dụng **không** chặn hay báo cảnh báo hạn mức `X/100` cục bộ).

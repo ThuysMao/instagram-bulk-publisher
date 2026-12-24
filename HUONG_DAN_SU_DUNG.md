@@ -1,4 +1,4 @@
-# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.7.0)
+# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.7.1)
 
 **Phát triển bởi:** ThuysMao ([thuysmao.com](https://thuysmao.com)) • Copyright © 2026 ThuysMao. All rights reserved.
 
@@ -7,6 +7,10 @@
 ---
 
 ## Cập nhật nổi bật gần đây
+- **v1.7.1 — Sửa triệt để lỗi lịch đăng & chống đăng trùng Local / Cloud 24/7:**
+  - Khi bài được đẩy lên **Cloud 24/7**, scheduler trên máy và cảnh báo bài quá hạn sẽ **tự động bỏ qua bài đó** để tránh đăng trùng 2 lần nếu máy tính vẫn mở lúc đến giờ hẹn (khi hủy lịch trên Cloud hoặc xóa lịch thì tự trả lại quyền quản lý cục bộ).
+  - So sánh giờ đăng bằng **`DateTime<Utc>`** chính xác (loại bỏ lỗi so sánh chuỗi `Z` vs `+00:00` / `+07:00`) và chuẩn hóa mốc UTC khi lưu.
+  - Ngăn đặt lại lịch đè lên bài đã `PUBLISHED`, mở rộng hỗ trợ múi giờ (`UTC`, Moscow `+3`, VN/TH/ID `+7`, SG/MY/CN `+8`, JP/KR `+9`).
 - **v1.7.0 — Xóa bài đăng ngay trên ứng dụng (xóa luôn cả trên Instagram):**
   - Với các bài `Đã đăng` có `IG Media ID`, bấm nút thùng rác trong **Quản lý bài đăng** hoặc **Trung tâm đăng bài** để chọn: **Xóa cả trên Instagram & app**, **Chỉ xóa trong app**, hoặc **Mở trên Instagram**.
   - Lưu ý từ Meta API: xóa trên Instagram là vĩnh viễn, chỉ hỗ trợ tài khoản **`FB / BM`** có quyền **`instagram_manage_contents`** (token cũ cần đăng nhập lại sau khi bật quyền trong Meta App), không hỗ trợ `IG Độc lập` và bài đang chạy quảng cáo. Nếu Meta từ chối xóa, ứng dụng vẫn giữ nguyên bản ghi và báo rõ lỗi kèm nút **Mở trên Instagram**.

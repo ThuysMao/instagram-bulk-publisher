@@ -1,4 +1,4 @@
-# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.6.3)
+# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.6.4)
 
 **Phát triển bởi:** ThuysMao ([thuysmao.com](https://thuysmao.com)) • Copyright © 2026 ThuysMao. All rights reserved.
 
@@ -7,6 +7,7 @@
 ---
 
 ## Cập nhật nổi bật gần đây
+- **v1.6.4 — Sắp xếp lại thứ tự menu bên trái:** đưa **Dịch Việt → Indo** và **Thư viện ảnh & video** xuống dưới **Lên lịch đăng** và **Trung tâm đăng bài** (đồng bộ luôn thứ tự trong `Ctrl+K`).
 - **v1.6.3 — Nút "Đăng ngay" trên từng bài viết:**
   - Bổ sung nút **Đăng ngay** trực tiếp trên mỗi bài chưa đăng tại **Quản lý bài đăng**, **Trung tâm đăng bài** và **Lên lịch đăng → Lên lịch từng bài** để đăng lập tức (bỏ qua thời gian chờ Safe Mode giữa bài) và tự động cập nhật trạng thái theo thời gian thực.
 - **v1.6.2 — Sửa lỗi phản hồi Cloud Relay khi tải ảnh/video đăng bài:**

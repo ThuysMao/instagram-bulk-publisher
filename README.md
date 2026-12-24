@@ -1,4 +1,4 @@
-# Instagram Bulk Publisher (Windows Desktop v1.6.3)
+# Instagram Bulk Publisher (Windows Desktop v1.6.4)
 
 Phát triển bởi **ThuysMao** • Website: [thuysmao.com](https://thuysmao.com) • Copyright © 2026 ThuysMao.
 
@@ -7,6 +7,7 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Tính năng chính
+- **Sắp xếp lại thanh điều hướng (`v1.6.4`):** chuyển **Dịch Việt → Indo** và **Thư viện ảnh & video** xuống dưới **Lên lịch đăng** và **Trung tâm đăng bài** (đồng bộ cả menu tìm nhanh `Ctrl+K`).
 - **Nút "Đăng ngay" trên từng bài viết (`v1.6.3`):**
   - Thêm nút **Đăng ngay** trực tiếp trên mỗi dòng bài chưa đăng ở **Quản lý bài đăng**, **Trung tâm đăng bài** và **Lên lịch đăng → Lên lịch từng bài** để xuất bản tức thì (không chờ nghỉ Safe Mode) kèm cập nhật trạng thái trực tiếp theo thời gian thực.
 - **Sửa lỗi phản hồi Cloud Relay khi tải media đăng bài (`v1.6.2`):**
@@ -91,10 +92,10 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Hướng dẫn cài đặt (Người dùng cuối)
-1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.6.3`)**:
+1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.6.4`)**:
    - `instagram-bulk-publisher.exe` (chạy trực tiếp không cần cài đặt).
-   - `Instagram.Bulk.Publisher_1.6.3_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
-   - `Instagram.Bulk.Publisher_1.6.3_x64_en-US.msi` (bộ cài đặt MSI).
+   - `Instagram.Bulk.Publisher_1.6.4_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
+   - `Instagram.Bulk.Publisher_1.6.4_x64_en-US.msi` (bộ cài đặt MSI).
 2. Không cần cài Node.js, Rust hay bất kỳ công cụ lập trình nào.
 
 ---

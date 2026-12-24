@@ -1,4 +1,4 @@
-# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.5.1)
+# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.5.2)
 
 **Phát triển bởi:** ThuysMao ([thuysmao.com](https://thuysmao.com)) • Copyright © 2026 ThuysMao. All rights reserved.
 
@@ -7,6 +7,10 @@
 ---
 
 ## Cập nhật nổi bật gần đây
+- **v1.5.2 — Kiểm tra tệp lỗi & tự động căn chuẩn IG tuần tự (chống nghẽn/crash):**
+  - Khi bấm **Kiểm tra tệp lỗi**, ứng dụng xử lý **lần lượt từng tệp một** (ưu tiên ảnh trước, video sau, có nghỉ ngắn giữa các tệp) kèm **thanh tiến trình, tên tệp đang xử lý, bộ đếm (`Đã căn chuẩn / Hợp lệ / Thiếu tệp / Bỏ qua-Lỗi`) và nút Dừng**.
+  - Các ảnh/video bị `Cảnh báo` hoặc `Không đạt` có thể sửa được sẽ tự động căn chuẩn IG (`_igfit`, ảnh nền trắng JPEG < 8 MB / rộng ≥ 320px; video nền mờ `9:16` qua FFmpeg `-threads 2`, chạy ẩn không nháy cửa sổ console) và **cập nhật thẳng bản ghi trong thư viện** (giữ nguyên tệp gốc trên ổ đĩa, không tạo thẻ trùng).
+  - Các tác vụ nặng chạy trên luồng nền `spawn_blocking` nên giao diện không bị đơ; lỗi trên 1 tệp sẽ được ghi nhận và bỏ qua để không làm dừng hoặc crash cả đợt.
 - **v1.5.1 — Chọn tất cả / Xóa hàng loạt Media & Sửa cài FFmpeg 1 bấm:**
   - **Thư viện ảnh & video:** Bổ sung ô checkbox trên từng thẻ, nút **Chọn tất cả / Bỏ chọn hết** theo đúng bộ lọc hiện tại (tìm kiếm / loại tệp / trạng thái), hiển thị số lượng đã chọn và hộp thoại xác nhận **Xóa đã chọn** (chỉ gỡ bản ghi khỏi thư viện SQLite, **giữ nguyên tệp gốc trên máy tính** và bỏ qua an toàn các tệp đang được bài đăng sử dụng).
   - **Cài tự động FFmpeg 1 bấm ổn định hơn:** Tự tìm file nhị phân đệ quy, tự cứu tệp từ thư mục tạm WinGet khi manifest `Gyan.FFmpeg.Essentials` 9.1 lỗi đường dẫn, fallback sang `Gyan.FFmpeg`, fallback tải trực tiếp bản zip từ `gyan.dev`, ẩn cửa sổ console và hiển thị chi tiết lỗi trực tiếp trên banner.
@@ -143,7 +147,11 @@ Vào **Cài đặt → Dịch thuật**:
   1. Dùng ô tìm kiếm, bộ lọc **Loại tệp** (`Ảnh` / `Video`) hoặc **Trạng thái** để thu gọn danh sách cần dọn.
   2. Tích ô **checkbox** ở góc trên bên trái từng thẻ (thẻ đã chọn sẽ sáng viền nổi bật) hoặc bấm **Chọn tất cả / Bỏ chọn hết** ở thanh thống kê để chọn toàn bộ tệp đang hiển thị.
   3. Bấm **Xóa đã chọn (X)** → xác nhận trong hộp thoại. Thao tác này **chỉ gỡ bản ghi khỏi thư viện SQLite của ứng dụng**, không xóa file gốc trên ổ đĩa; các tệp đang được bài đăng sử dụng sẽ được bỏ qua an toàn và báo số lượng bỏ qua rõ ràng.
-- **Cài FFmpeg 1 bấm & tạo lại thumbnail video:** Nếu thấy banner cảnh báo chưa có FFmpeg, bấm **Cài tự động FFmpeg (1 bấm)** (nếu vẫn lỗi, thông báo lỗi sẽ hiện trực tiếp ngay trong banner kèm nút **Tải thủ công**). Sau khi cài xong, khởi động lại app và bấm **Kiểm tra tệp lỗi** để tạo lại thumbnail cho các video MP4/MOV.
+- **Cài FFmpeg 1 bấm, tự kiểm tra & tự căn chuẩn tuần tự:** Nếu thấy banner cảnh báo chưa có FFmpeg, bấm **Cài tự động FFmpeg (1 bấm)** (nếu vẫn lỗi, thông báo lỗi sẽ hiện trực tiếp ngay trong banner kèm nút **Tải thủ công**). Sau khi cài xong, khởi động lại app và bấm **Kiểm tra tệp lỗi**:
+  1. Ứng dụng sẽ duyệt **lần lượt từng ảnh/video một** (ảnh trước, video sau) để tạo thumbnail còn thiếu và kiểm tra thông số Instagram.
+  2. Tệp `Cảnh báo` / `Không đạt` có thể sửa được sẽ tự tạo bản `_igfit` chuẩn IG (**giữ nguyên tệp gốc trên ổ đĩa** và cập nhật bản ghi trong SQLite tại chỗ, không nhân đôi thẻ).
+  3. Theo dõi thanh tiến trình, bộ đếm trực tiếp và có thể bấm **Dừng** bất kỳ lúc nào (chỉ dừng an toàn sau khi tệp hiện tại xử lý xong).
+  4. Tệp thiếu, ảnh hỏng không giải mã được, video `< 3 giây` hoặc `> 15 phút` sẽ được bỏ qua an toàn mà không làm crash ứng dụng.
 
 ---
 

@@ -1,4 +1,4 @@
-# Instagram Bulk Publisher (Windows Desktop v1.5.1)
+# Instagram Bulk Publisher (Windows Desktop v1.5.2)
 
 Phát triển bởi **ThuysMao** • Website: [thuysmao.com](https://thuysmao.com) • Copyright © 2026 ThuysMao.
 
@@ -7,6 +7,11 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Tính năng chính
+- **Tự động căn chuẩn tuần tự khi Kiểm tra tệp lỗi (`v1.5.2`):**
+  - Bấm **Kiểm tra tệp lỗi** trong **Thư viện ảnh & video** sẽ xử lý **từng ảnh/video một theo hàng đợi** (ảnh trước, video sau, có nghỉ ngắn giữa các tệp) kèm **thanh tiến trình trực tiếp, bộ đếm và nút Dừng**, giúp tránh nghẽn CPU/RAM và chống crash ứng dụng.
+  - Tự động chạy **Auto-fit IG** cho ảnh lỗi/cảnh báo (nền trắng, nén JPEG < 8 MB, đảm bảo rộng ≥ 320px) và video cần chỉnh tỷ lệ hoặc > 300 MB (nền mờ `9:16` qua FFmpeg `-threads 2`, chạy ẩn không nháy cửa sổ đen); tự bỏ qua tệp thiếu, ảnh hỏng không giải mã được hoặc video quá ngắn (< 3s) / quá dài (> 15p).
+  - Cập nhật **tại chỗ** bản ghi trong thư viện SQLite sang bản `_igfit` (giữ nguyên tệp gốc trên ổ đĩa và không nhân đôi thẻ).
+  - Chuyển toàn bộ thao tác phân tích & căn chuẩn ảnh/video sang `spawn_blocking` để giao diện luôn mượt không bị đơ.
 - **Quản lý Thư viện Media & Sửa cài FFmpeg (`v1.5.1`):**
   - **Chọn tất cả & Xóa hàng loạt trong Thư viện ảnh & video:** Bổ sung checkbox trên từng thẻ media, nút **Chọn tất cả / Bỏ chọn hết** theo đúng bộ lọc hiện tại (tìm kiếm / loại tệp / trạng thái), hiển thị số lượng đã chọn và hộp thoại xác nhận **Xóa đã chọn** (chỉ gỡ bản ghi khỏi thư viện SQLite, **không xóa tệp gốc trên ổ đĩa** và bỏ qua an toàn các tệp đang được bài đăng sử dụng).
   - **Sửa lỗi & tăng độ ổn định cài tự động FFmpeg 1 bấm:** Tự tìm kiếm file nhị phân đệ quy, tự cứu tệp từ thư mục tạm WinGet khi manifest `Gyan.FFmpeg.Essentials` 9.1 lỗi đường dẫn, fallback sang `Gyan.FFmpeg`, fallback tải trực tiếp bản zip từ `gyan.dev`, ẩn cửa sổ console và hiển thị chi tiết lỗi trực tiếp trên banner.
@@ -75,10 +80,10 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Hướng dẫn cài đặt (Người dùng cuối)
-1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.5.1`)**:
+1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.5.2`)**:
    - `instagram-bulk-publisher.exe` (chạy trực tiếp không cần cài đặt).
-   - `Instagram.Bulk.Publisher_1.5.1_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
-   - `Instagram.Bulk.Publisher_1.5.1_x64_en-US.msi` (bộ cài đặt MSI).
+   - `Instagram.Bulk.Publisher_1.5.2_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
+   - `Instagram.Bulk.Publisher_1.5.2_x64_en-US.msi` (bộ cài đặt MSI).
 2. Không cần cài Node.js, Rust hay bất kỳ công cụ lập trình nào.
 
 ---
@@ -108,7 +113,7 @@ Xem toàn bộ hướng dẫn từng bước bằng tiếng Việt tại: [HUONG
 ### 5. Quản lý Thư viện ảnh & video
 - Lọc nhanh theo tên/đường dẫn, loại tệp (`Ảnh` / `Video`) hoặc trạng thái (`Hợp lệ` / `Cảnh báo` / `Không đạt` / `Mất tệp`).
 - Tích ô checkbox trên từng thẻ hoặc bấm **Chọn tất cả / Bỏ chọn hết** rồi nhấn **Xóa đã chọn (X)** để gỡ hàng loạt khỏi thư viện SQLite (giữ nguyên tệp gốc trên máy, bỏ qua an toàn các tệp đang gắn vào bài đăng).
-- Sau khi cài FFmpeg, bấm **Kiểm tra tệp lỗi** để quét lại và tạo thumbnail cho các video MP4/MOV.
+- Bấm **Kiểm tra tệp lỗi** để quét lại, tạo thumbnail còn thiếu cho video MP4/MOV và **tự căn chuẩn tuần tự từng ảnh/video một** theo chuẩn Instagram (hiển thị thanh tiến trình trực tiếp & nút **Dừng**; không xóa tệp gốc trên máy).
 
 ### 6. Sao lưu & Phục hồi dữ liệu
 - Vào **Cài đặt → Sao lưu & Phục hồi dữ liệu** để xuất/phục hồi snapshot SQLite `.sqlite` (không xuất mã bí mật; đổi máy mới chỉ cần đăng nhập lại 1 lần).

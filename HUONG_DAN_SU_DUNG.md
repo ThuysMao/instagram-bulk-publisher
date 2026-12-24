@@ -1,4 +1,4 @@
-# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.6.2)
+# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.6.3)
 
 **Phát triển bởi:** ThuysMao ([thuysmao.com](https://thuysmao.com)) • Copyright © 2026 ThuysMao. All rights reserved.
 
@@ -7,6 +7,8 @@
 ---
 
 ## Cập nhật nổi bật gần đây
+- **v1.6.3 — Nút "Đăng ngay" trên từng bài viết:**
+  - Bổ sung nút **Đăng ngay** trực tiếp trên mỗi bài chưa đăng tại **Quản lý bài đăng**, **Trung tâm đăng bài** và **Lên lịch đăng → Lên lịch từng bài** để đăng lập tức (bỏ qua thời gian chờ Safe Mode giữa bài) và tự động cập nhật trạng thái theo thời gian thực.
 - **v1.6.2 — Sửa lỗi phản hồi Cloud Relay khi tải ảnh/video đăng bài:**
   - Cập nhật khớp hoàn toàn JSON trả về `public_url` / `remote_key` từ máy chủ Cloud Relay & Cloud R2 (vẫn hỗ trợ alias `url` / `key` cho máy chủ tự triển khai) và gửi đúng `remote_key` / `public_url` / `kind` khi đẩy lịch lên Cloud 24/7.
 - **v1.6.1 — Sửa lỗi kẹt hàng đợi `Đang chờ đăng` & ghi log từng bước thời gian thực:**
@@ -166,7 +168,9 @@ Vào **Cài đặt → Dịch thuật**:
 
 ## Phần 5: Kiểm tra thử → Đăng ngay (Trung tâm đăng bài)
 
-1. Chọn các bài từ **Quản lý bài đăng** (tối đa **100 bài/chiến dịch**) → bấm **Chuyển sang Trung tâm đăng bài**.
+- **Đăng lẻ 1 bài luôn:** ở bất kỳ màn hình nào trong **Quản lý bài đăng**, **Trung tâm đăng bài** hoặc **Lên lịch đăng → Lên lịch từng bài**, bấm trực tiếp nút **Đăng ngay** cạnh bài viết cần xuất bản — bài sẽ chạy ngay lập tức (0 giây chờ) và ghi log từng bước vào **Nhật ký thực thi**.
+
+1. **Đăng hàng loạt:** chọn các bài từ **Quản lý bài đăng** (tối đa **100 bài/chiến dịch**) → bấm **Chuyển sang Trung tâm đăng bài**.
 2. Bấm **Kiểm tra thử** để mô phỏng lỗi tệp media, độ dài caption (≤ 2.200 ký tự), hashtag (≤ 30), kết nối tài khoản và máy chủ trung chuyển (ứng dụng **không** chặn hay báo cảnh báo hạn mức `X/100` cục bộ).
 3. Bật/tắt **Chế độ an toàn (chống spam)**:
    - **BẬT (khuyên dùng):** Tự nghỉ ngẫu nhiên **90–180 giây** giữa mỗi bài.

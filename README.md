@@ -1,4 +1,4 @@
-# Instagram Bulk Publisher (Windows Desktop v1.6.2)
+# Instagram Bulk Publisher (Windows Desktop v1.6.3)
 
 Phát triển bởi **ThuysMao** • Website: [thuysmao.com](https://thuysmao.com) • Copyright © 2026 ThuysMao.
 
@@ -7,6 +7,8 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Tính năng chính
+- **Nút "Đăng ngay" trên từng bài viết (`v1.6.3`):**
+  - Thêm nút **Đăng ngay** trực tiếp trên mỗi dòng bài chưa đăng ở **Quản lý bài đăng**, **Trung tâm đăng bài** và **Lên lịch đăng → Lên lịch từng bài** để xuất bản tức thì (không chờ nghỉ Safe Mode) kèm cập nhật trạng thái trực tiếp theo thời gian thực.
 - **Sửa lỗi phản hồi Cloud Relay khi tải media đăng bài (`v1.6.2`):**
   - Khớp đúng cấu trúc JSON `public_url` / `remote_key` của máy chủ Cloud Relay & Cloud R2 Scheduler thực tế (kèm alias `url` / `key` tương thích worker tự host) và gửi đúng định dạng `remote_key` / `public_url` / `kind` khi tạo lịch Cloud 24/7.
 - **Sửa lỗi kẹt hàng đợi `Đang chờ đăng` & nhật ký theo thời gian thực (`v1.6.1`):**
@@ -89,10 +91,10 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Hướng dẫn cài đặt (Người dùng cuối)
-1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.6.2`)**:
+1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.6.3`)**:
    - `instagram-bulk-publisher.exe` (chạy trực tiếp không cần cài đặt).
-   - `Instagram.Bulk.Publisher_1.6.2_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
-   - `Instagram.Bulk.Publisher_1.6.2_x64_en-US.msi` (bộ cài đặt MSI).
+   - `Instagram.Bulk.Publisher_1.6.3_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
+   - `Instagram.Bulk.Publisher_1.6.3_x64_en-US.msi` (bộ cài đặt MSI).
 2. Không cần cài Node.js, Rust hay bất kỳ công cụ lập trình nào.
 
 ---
@@ -110,9 +112,10 @@ Xem toàn bộ hướng dẫn từng bước bằng tiếng Việt tại: [HUONG
 - Khi **Tạo bài** hoặc **Thêm nhiều bài hàng loạt**, tích **Tự tạo thêm bản dịch song song** để tạo kèm bản dịch cho kênh nước ngoài.
 
 ### 3. Đăng ngay (Instant Publishing)
-1. Chọn các bài từ **Quản lý bài đăng** (1–100 bài) hoặc vào thẳng **Trung tâm đăng bài**.
-2. Bấm **Kiểm tra thử** để mô phỏng lỗi media, độ dài caption, hashtag và kết nối.
-3. Giữ **Chế độ an toàn** **Bật** (`90–180 giây/bài`) hoặc tắt để tùy chỉnh thời gian nghỉ, rồi nhấn **Bắt đầu đăng bài**.
+1. **Đăng lẻ 1 bài ngay lập tức:** bấm nút **Đăng ngay** trực tiếp trên dòng bài chưa đăng ở **Quản lý bài đăng**, **Trung tâm đăng bài** hoặc **Lên lịch đăng → Lên lịch từng bài** (chạy ngay với 0 giây chờ).
+2. **Đăng hàng loạt (1–100 bài):** chọn các bài từ **Quản lý bài đăng** hoặc vào thẳng **Trung tâm đăng bài**.
+3. Bấm **Kiểm tra thử** để mô phỏng lỗi media, độ dài caption, hashtag và kết nối.
+4. Giữ **Chế độ an toàn** **Bật** (`90–180 giây/bài`) hoặc tắt để tùy chỉnh thời gian nghỉ, rồi nhấn **Bắt đầu đăng bài**.
 
 ### 4. Lên lịch tự động (Trên máy & Cloud 24/7)
 1. Vào **Lên lịch đăng → Lên lịch hàng loạt** (chọn 1–100 bài, giờ bắt đầu, khoảng cách, giờ nghỉ, ngày nghỉ).

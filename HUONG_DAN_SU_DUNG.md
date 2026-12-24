@@ -1,4 +1,4 @@
-# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.6.1)
+# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.6.2)
 
 **Phát triển bởi:** ThuysMao ([thuysmao.com](https://thuysmao.com)) • Copyright © 2026 ThuysMao. All rights reserved.
 
@@ -7,6 +7,8 @@
 ---
 
 ## Cập nhật nổi bật gần đây
+- **v1.6.2 — Sửa lỗi phản hồi Cloud Relay khi tải ảnh/video đăng bài:**
+  - Cập nhật khớp hoàn toàn JSON trả về `public_url` / `remote_key` từ máy chủ Cloud Relay & Cloud R2 (vẫn hỗ trợ alias `url` / `key` cho máy chủ tự triển khai) và gửi đúng `remote_key` / `public_url` / `kind` khi đẩy lịch lên Cloud 24/7.
 - **v1.6.1 — Sửa lỗi kẹt hàng đợi `Đang chờ đăng` & ghi log từng bước thời gian thực:**
   - Khôi phục tên dịch vụ **Windows Credential Manager (`InstagramBulkPublisher`)** tương thích trực tiếp với token đăng nhập và mã đồng bộ Cloud 24/7 từ bản `v1.5.0` gốc (kèm fallback đọc dữ liệu lưu ở `com.thuysmao.instagrambulkpublisher`).
   - **Kiểm tra thử (Dry Run)** giờ tự kiểm tra xem Access Token có thực sự tồn tại trong Credential Manager hay không.

@@ -1,4 +1,4 @@
-# Instagram Bulk Publisher (Windows Desktop v1.6.1)
+# Instagram Bulk Publisher (Windows Desktop v1.6.2)
 
 Phát triển bởi **ThuysMao** • Website: [thuysmao.com](https://thuysmao.com) • Copyright © 2026 ThuysMao.
 
@@ -7,6 +7,8 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Tính năng chính
+- **Sửa lỗi phản hồi Cloud Relay khi tải media đăng bài (`v1.6.2`):**
+  - Khớp đúng cấu trúc JSON `public_url` / `remote_key` của máy chủ Cloud Relay & Cloud R2 Scheduler thực tế (kèm alias `url` / `key` tương thích worker tự host) và gửi đúng định dạng `remote_key` / `public_url` / `kind` khi tạo lịch Cloud 24/7.
 - **Sửa lỗi kẹt hàng đợi `Đang chờ đăng` & nhật ký theo thời gian thực (`v1.6.1`):**
   - Đồng bộ lại tên dịch vụ **Windows Credential Manager (`InstagramBulkPublisher`)** tương thích hoàn toàn với bản `v1.5.0` gốc (kèm fallback đọc dữ liệu cũ từ `com.thuysmao.instagrambulkpublisher`), giữ nguyên token Instagram và khóa Cloud 24/7 không cần đăng nhập lại.
   - Không còn nuốt lỗi khi kiểm tra trước khi tải lên: **Kiểm tra thử (Dry Run)** tự phát hiện thiếu token; các bài lỗi sẽ tự chuyển `Thất bại` kèm thông báo rõ ràng trong **Nhật ký thực thi**.
@@ -87,10 +89,10 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Hướng dẫn cài đặt (Người dùng cuối)
-1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.6.1`)**:
+1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.6.2`)**:
    - `instagram-bulk-publisher.exe` (chạy trực tiếp không cần cài đặt).
-   - `Instagram.Bulk.Publisher_1.6.1_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
-   - `Instagram.Bulk.Publisher_1.6.1_x64_en-US.msi` (bộ cài đặt MSI).
+   - `Instagram.Bulk.Publisher_1.6.2_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
+   - `Instagram.Bulk.Publisher_1.6.2_x64_en-US.msi` (bộ cài đặt MSI).
 2. Không cần cài Node.js, Rust hay bất kỳ công cụ lập trình nào.
 
 ---

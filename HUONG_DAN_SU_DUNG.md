@@ -1,4 +1,4 @@
-# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.7.1)
+# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.8.0)
 
 **Phát triển bởi:** ThuysMao ([thuysmao.com](https://thuysmao.com)) • Copyright © 2026 ThuysMao. All rights reserved.
 
@@ -7,6 +7,9 @@
 ---
 
 ## Cập nhật nổi bật gần đây
+- **v1.8.0 — Đánh dấu tag `Đã đăng` trên ảnh/video trong Thư viện Media:**
+  - Mọi ảnh/video đang gắn với bài viết ở trạng thái `Đã đăng` (`PUBLISHED`, chưa xóa) sẽ tự hiển thị nhãn màu xanh ngọc **`Đã đăng`** (hoặc **`Đã đăng ×N`** nếu đã đăng nhiều bài) ở **góc trên bên phải** của thẻ, xếp gọn ngay phía trên nhãn kiểm tra thông số.
+  - Bổ sung bộ đếm **`Đã đăng: X`** trên thanh thống kê và tùy chọn lọc **`Đã đăng`** trong danh sách trạng thái để nhanh chóng tránh đăng lặp lại tệp cũ.
 - **v1.7.1 — Sửa triệt để lỗi lịch đăng & chống đăng trùng Local / Cloud 24/7:**
   - Khi bài được đẩy lên **Cloud 24/7**, scheduler trên máy và cảnh báo bài quá hạn sẽ **tự động bỏ qua bài đó** để tránh đăng trùng 2 lần nếu máy tính vẫn mở lúc đến giờ hẹn (khi hủy lịch trên Cloud hoặc xóa lịch thì tự trả lại quyền quản lý cục bộ).
   - So sánh giờ đăng bằng **`DateTime<Utc>`** chính xác (loại bỏ lỗi so sánh chuỗi `Z` vs `+00:00` / `+07:00`) và chuẩn hóa mốc UTC khi lưu.
@@ -163,9 +166,10 @@ Vào **Cài đặt → Dịch thuật**:
 
 ### 3. Quản lý Thư viện ảnh & video (Chọn tất cả, Xóa hàng loạt & FFmpeg 1 bấm)
 - **Chọn tất cả & Xóa hàng loạt:**
-  1. Dùng ô tìm kiếm, bộ lọc **Loại tệp** (`Ảnh` / `Video`) hoặc **Trạng thái** để thu gọn danh sách cần dọn.
-  2. Tích ô **checkbox** ở góc trên bên trái từng thẻ (thẻ đã chọn sẽ sáng viền nổi bật) hoặc bấm **Chọn tất cả / Bỏ chọn hết** ở thanh thống kê để chọn toàn bộ tệp đang hiển thị.
-  3. Bấm **Xóa đã chọn (X)** → xác nhận trong hộp thoại. Thao tác này **chỉ gỡ bản ghi khỏi thư viện SQLite của ứng dụng**, không xóa file gốc trên ổ đĩa; các tệp đang được bài đăng sử dụng sẽ được bỏ qua an toàn và báo số lượng bỏ qua rõ ràng.
+  1. Dùng ô tìm kiếm, bộ lọc **Loại tệp** (`Ảnh` / `Video`) hoặc **Trạng thái** (`Hợp lệ` / `Cảnh báo` / `Không đạt` / `Mất tệp` / **`Đã đăng`**) để thu gọn danh sách cần dọn hoặc kiểm tra tệp chưa đăng.
+  2. Các tệp đã từng đăng bài thành công tự động hiện tag **`Đã đăng`** (hoặc **`Đã đăng ×N`**) ở **góc trên bên phải** của thẻ (không tính bài đã chuyển vào Thùng rác hoặc đã xóa trên Instagram).
+  3. Tích ô **checkbox** ở góc trên bên trái từng thẻ (thẻ đã chọn sẽ sáng viền nổi bật) hoặc bấm **Chọn tất cả / Bỏ chọn hết** ở thanh thống kê để chọn toàn bộ tệp đang hiển thị.
+  4. Bấm **Xóa đã chọn (X)** → xác nhận trong hộp thoại. Thao tác này **chỉ gỡ bản ghi khỏi thư viện SQLite của ứng dụng**, không xóa file gốc trên ổ đĩa; các tệp đang được bài đăng sử dụng sẽ được bỏ qua an toàn và báo số lượng bỏ qua rõ ràng.
 - **Cài FFmpeg 1 bấm, tự kiểm tra & tự căn chuẩn tuần tự:** Nếu thấy banner cảnh báo chưa có FFmpeg, bấm **Cài tự động FFmpeg (1 bấm)** (nếu vẫn lỗi, thông báo lỗi sẽ hiện trực tiếp ngay trong banner kèm nút **Tải thủ công**). Sau khi cài xong, khởi động lại app và bấm **Kiểm tra tệp lỗi**:
   1. Ứng dụng sẽ duyệt **lần lượt từng ảnh/video một** (ảnh trước, video sau) để tạo thumbnail còn thiếu và kiểm tra thông số Instagram.
   2. Tệp `Cảnh báo` / `Không đạt` có thể sửa được sẽ tự căn chuẩn IG ra tệp tạm, xác minh hợp lệ rồi **giữ nguyên tên gốc, xóa bản gốc để thay thế an toàn** (không thêm `_igfit`, không nhân đôi thẻ trong thư viện; nếu đổi định dạng `.png → .jpg` hoặc `.mov → .mp4` vẫn giữ nguyên tên tệp gốc).

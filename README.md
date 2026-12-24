@@ -1,4 +1,4 @@
-# Instagram Bulk Publisher (Windows Desktop v1.7.1)
+# Instagram Bulk Publisher (Windows Desktop v1.8.0)
 
 Phát triển bởi **ThuysMao** • Website: [thuysmao.com](https://thuysmao.com) • Copyright © 2026 ThuysMao.
 
@@ -7,6 +7,9 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Tính năng chính
+- **Đánh dấu ảnh/video đã đăng bài trong Thư viện Media (`v1.8.0`):**
+  - Tự động hiển thị nhãn **`Đã đăng`** (màu xanh ngọc, hoặc **`Đã đăng ×N`** nếu đã đăng ở nhiều bài) ngay **góc trên bên phải** của mỗi thẻ ảnh/video đã từng xuất bản (xếp gọn phía trên nhãn trạng thái kiểm tra `Hợp lệ` / `Cảnh báo`).
+  - Thêm mục lọc **`Đã đăng`** trong bộ lọc trạng thái và bộ đếm **`Đã đăng: X`** trên thanh thống kê thư viện (tính theo các bài `PUBLISHED` đang hoạt động, không cần migrate database).
 - **Tối ưu độ chính xác & chống đăng trùng khi lên lịch (`v1.7.1`):**
   - Tự theo dõi các bài đã đẩy sang **Cloud 24/7** (`cloud_managed_post_ids`) để **scheduler trên máy và hộp thoại quá hạn tự bỏ qua**, chống đăng trùng 2 lần khi bạn vẫn mở máy tính lúc đến giờ hẹn (tự đồng bộ khi hủy/xóa lịch/sync Cloud).
   - Chuẩn hóa và so sánh `scheduled_at` bằng `DateTime<Utc>` trong Rust (xóa bỏ lỗi lệch thứ tự chuỗi ASCII giữa `Z`, `+00:00` và `+07:00`).
@@ -99,10 +102,10 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Hướng dẫn cài đặt (Người dùng cuối)
-1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.7.1`)**:
+1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.8.0`)**:
    - `instagram-bulk-publisher.exe` (chạy trực tiếp không cần cài đặt).
-   - `Instagram.Bulk.Publisher_1.7.1_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
-   - `Instagram.Bulk.Publisher_1.7.1_x64_en-US.msi` (bộ cài đặt MSI).
+   - `Instagram.Bulk.Publisher_1.8.0_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
+   - `Instagram.Bulk.Publisher_1.8.0_x64_en-US.msi` (bộ cài đặt MSI).
 2. Không cần cài Node.js, Rust hay bất kỳ công cụ lập trình nào.
 
 ---
@@ -131,7 +134,8 @@ Xem toàn bộ hướng dẫn từng bước bằng tiếng Việt tại: [HUONG
 3. Dùng tab **Lịch trực quan (Tuần / Tháng)** để kéo-thả đổi ngày nhanh, và tab **Lịch Đám mây** để dời lịch, thử lại hoặc hủy bài trên Cloud.
 
 ### 5. Quản lý Thư viện ảnh & video
-- Lọc nhanh theo tên/đường dẫn, loại tệp (`Ảnh` / `Video`) hoặc trạng thái (`Hợp lệ` / `Cảnh báo` / `Không đạt` / `Mất tệp`).
+- Lọc nhanh theo tên/đường dẫn, loại tệp (`Ảnh` / `Video`) hoặc trạng thái (`Hợp lệ` / `Cảnh báo` / `Không đạt` / `Mất tệp` / `Đã đăng`).
+- Các ảnh/video đã gắn vào bài xuất bản thành công sẽ tự hiện tag **`Đã đăng`** (hoặc **`Đã đăng ×N`**) ở **góc trên bên phải** thẻ và được thống kê ngay trên thanh tổng hợp.
 - Tích ô checkbox trên từng thẻ hoặc bấm **Chọn tất cả / Bỏ chọn hết** rồi nhấn **Xóa đã chọn (X)** để gỡ hàng loạt khỏi thư viện SQLite (giữ nguyên tệp gốc trên máy, bỏ qua an toàn các tệp đang gắn vào bài đăng).
 - Bấm **Kiểm tra tệp lỗi** để quét lại, tạo thumbnail còn thiếu cho video MP4/MOV và **tự căn chuẩn tuần tự từng ảnh/video một** theo chuẩn Instagram (hiển thị thanh tiến trình trực tiếp & nút **Dừng**; giữ nguyên tên tệp và xóa bản gốc để thay thế an toàn sau khi căn chuẩn thành công).
 

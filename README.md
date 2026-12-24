@@ -11,6 +11,7 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
   - **Chọn tất cả & Xóa hàng loạt trong Thư viện ảnh & video:** Bổ sung checkbox trên từng thẻ media, nút **Chọn tất cả / Bỏ chọn hết** theo đúng bộ lọc hiện tại (tìm kiếm / loại tệp / trạng thái), hiển thị số lượng đã chọn và hộp thoại xác nhận **Xóa đã chọn** (chỉ gỡ bản ghi khỏi thư viện SQLite, **không xóa tệp gốc trên ổ đĩa** và bỏ qua an toàn các tệp đang được bài đăng sử dụng).
   - **Sửa lỗi & tăng độ ổn định cài tự động FFmpeg 1 bấm:** Tự tìm kiếm file nhị phân đệ quy, tự cứu tệp từ thư mục tạm WinGet khi manifest `Gyan.FFmpeg.Essentials` 9.1 lỗi đường dẫn, fallback sang `Gyan.FFmpeg`, fallback tải trực tiếp bản zip từ `gyan.dev`, ẩn cửa sổ console và hiển thị chi tiết lỗi trực tiếp trên banner.
   - **Sửa lỗi khôi phục sao lưu SQLite:** Giải phóng tham chiếu mượn trước khi chạy migration sau khi restore backup.
+  - **Sửa lỗi khởi động ứng dụng:** Chuyển `tokio::spawn` sang `tauri::async_runtime::spawn` trong luồng lập lịch nền và tác vụ đăng hàng loạt để tránh crash `there is no reactor running` trên Tauri 2.
 - **Hoàn thiện trải nghiệm cho mọi người dùng (`v1.5.0`):**
   - **Lịch lặp lại (`DAILY` / `WEEKLY`) trên Cloud 24/7:** Tắt máy tính vẫn tự động đăng lại Story/bài theo ngày hoặc thứ đã chọn; tự giữ media R2 cho lượt kế tiếp và xóa sạch khi hủy bài; giới hạn công bằng 100 bài tạo/24h mỗi thiết bị.
   - **Cài đặt FFmpeg 1 bấm ngay trong Thư viện Media:** Máy Windows trắng tinh không cần gõ lệnh — bấm nút là tự cài qua WinGet (kèm link tải thủ công dự phòng).

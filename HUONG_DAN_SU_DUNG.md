@@ -11,6 +11,7 @@
   - **Thư viện ảnh & video:** Bổ sung ô checkbox trên từng thẻ, nút **Chọn tất cả / Bỏ chọn hết** theo đúng bộ lọc hiện tại (tìm kiếm / loại tệp / trạng thái), hiển thị số lượng đã chọn và hộp thoại xác nhận **Xóa đã chọn** (chỉ gỡ bản ghi khỏi thư viện SQLite, **giữ nguyên tệp gốc trên máy tính** và bỏ qua an toàn các tệp đang được bài đăng sử dụng).
   - **Cài tự động FFmpeg 1 bấm ổn định hơn:** Tự tìm file nhị phân đệ quy, tự cứu tệp từ thư mục tạm WinGet khi manifest `Gyan.FFmpeg.Essentials` 9.1 lỗi đường dẫn, fallback sang `Gyan.FFmpeg`, fallback tải trực tiếp bản zip từ `gyan.dev`, ẩn cửa sổ console và hiển thị chi tiết lỗi trực tiếp trên banner.
   - **Sửa lỗi khôi phục sao lưu SQLite:** Giải phóng tham chiếu mượn trước khi chạy migration sau khi restore backup.
+  - **Sửa lỗi khởi động ứng dụng:** Chuyển `tokio::spawn` sang `tauri::async_runtime::spawn` trong scheduler nền và batch worker để không bị văng app ngay khi mở (`there is no reactor running`).
 - **v1.5.0 — Hoàn thiện cho máy mới (Cloud Recurring, FFmpeg 1 bấm & chống lỗi đăng nhập):**
   - **Lên lịch lặp lại (`DAILY` / `WEEKLY`) trên Cloud 24/7:** Tắt máy tính vẫn tự sinh lượt kế tiếp sau khi đăng xong (bấm Hủy bài trên Cloud để dừng lặp & xóa file).
   - **Nút Cài tự động FFmpeg (1 bấm)** trong **Thư viện Media** cho máy Windows chưa có FFmpeg (ảnh JPG/PNG dùng được ngay).

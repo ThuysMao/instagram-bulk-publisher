@@ -1,4 +1,4 @@
-# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.5.0)
+# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.5.1)
 
 **Phát triển bởi:** ThuysMao ([thuysmao.com](https://thuysmao.com)) • Copyright © 2026 ThuysMao. All rights reserved.
 
@@ -7,6 +7,10 @@
 ---
 
 ## Cập nhật nổi bật gần đây
+- **v1.5.1 — Chọn tất cả / Xóa hàng loạt Media & Sửa cài FFmpeg 1 bấm:**
+  - **Thư viện ảnh & video:** Bổ sung ô checkbox trên từng thẻ, nút **Chọn tất cả / Bỏ chọn hết** theo đúng bộ lọc hiện tại (tìm kiếm / loại tệp / trạng thái), hiển thị số lượng đã chọn và hộp thoại xác nhận **Xóa đã chọn** (chỉ gỡ bản ghi khỏi thư viện SQLite, **giữ nguyên tệp gốc trên máy tính** và bỏ qua an toàn các tệp đang được bài đăng sử dụng).
+  - **Cài tự động FFmpeg 1 bấm ổn định hơn:** Tự tìm file nhị phân đệ quy, tự cứu tệp từ thư mục tạm WinGet khi manifest `Gyan.FFmpeg.Essentials` 9.1 lỗi đường dẫn, fallback sang `Gyan.FFmpeg`, fallback tải trực tiếp bản zip từ `gyan.dev`, ẩn cửa sổ console và hiển thị chi tiết lỗi trực tiếp trên banner.
+  - **Sửa lỗi khôi phục sao lưu SQLite:** Giải phóng tham chiếu mượn trước khi chạy migration sau khi restore backup.
 - **v1.5.0 — Hoàn thiện cho máy mới (Cloud Recurring, FFmpeg 1 bấm & chống lỗi đăng nhập):**
   - **Lên lịch lặp lại (`DAILY` / `WEEKLY`) trên Cloud 24/7:** Tắt máy tính vẫn tự sinh lượt kế tiếp sau khi đăng xong (bấm Hủy bài trên Cloud để dừng lặp & xóa file).
   - **Nút Cài tự động FFmpeg (1 bấm)** trong **Thư viện Media** cho máy Windows chưa có FFmpeg (ảnh JPG/PNG dùng được ngay).
@@ -132,6 +136,13 @@ Vào **Cài đặt → Dịch thuật**:
 ### 2. Tạo hàng loạt (1–100 bài) & Spintax
 - Vào **Quản lý bài đăng → Thêm nhiều bài cùng lúc**.
 - Hỗ trợ đồng thời `{index}` (đánh số thứ tự `1, 2, 3...`) và **Spintax `{A|B|C}`** (lồng nhau được) cùng tùy chọn **Tự tạo thêm bản dịch song song** (dịch từng nhánh Spintax chuẩn trước khi nhân bản).
+
+### 3. Quản lý Thư viện ảnh & video (Chọn tất cả, Xóa hàng loạt & FFmpeg 1 bấm)
+- **Chọn tất cả & Xóa hàng loạt:**
+  1. Dùng ô tìm kiếm, bộ lọc **Loại tệp** (`Ảnh` / `Video`) hoặc **Trạng thái** để thu gọn danh sách cần dọn.
+  2. Tích ô **checkbox** ở góc trên bên trái từng thẻ (thẻ đã chọn sẽ sáng viền nổi bật) hoặc bấm **Chọn tất cả / Bỏ chọn hết** ở thanh thống kê để chọn toàn bộ tệp đang hiển thị.
+  3. Bấm **Xóa đã chọn (X)** → xác nhận trong hộp thoại. Thao tác này **chỉ gỡ bản ghi khỏi thư viện SQLite của ứng dụng**, không xóa file gốc trên ổ đĩa; các tệp đang được bài đăng sử dụng sẽ được bỏ qua an toàn và báo số lượng bỏ qua rõ ràng.
+- **Cài FFmpeg 1 bấm & tạo lại thumbnail video:** Nếu thấy banner cảnh báo chưa có FFmpeg, bấm **Cài tự động FFmpeg (1 bấm)** (nếu vẫn lỗi, thông báo lỗi sẽ hiện trực tiếp ngay trong banner kèm nút **Tải thủ công**). Sau khi cài xong, khởi động lại app và bấm **Kiểm tra tệp lỗi** để tạo lại thumbnail cho các video MP4/MOV.
 
 ---
 

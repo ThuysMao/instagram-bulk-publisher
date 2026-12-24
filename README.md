@@ -1,4 +1,4 @@
-# Instagram Bulk Publisher (Windows Desktop v1.5.0)
+# Instagram Bulk Publisher (Windows Desktop v1.5.1)
 
 Phát triển bởi **ThuysMao** • Website: [thuysmao.com](https://thuysmao.com) • Copyright © 2026 ThuysMao.
 
@@ -7,6 +7,10 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Tính năng chính
+- **Quản lý Thư viện Media & Sửa cài FFmpeg (`v1.5.1`):**
+  - **Chọn tất cả & Xóa hàng loạt trong Thư viện ảnh & video:** Bổ sung checkbox trên từng thẻ media, nút **Chọn tất cả / Bỏ chọn hết** theo đúng bộ lọc hiện tại (tìm kiếm / loại tệp / trạng thái), hiển thị số lượng đã chọn và hộp thoại xác nhận **Xóa đã chọn** (chỉ gỡ bản ghi khỏi thư viện SQLite, **không xóa tệp gốc trên ổ đĩa** và bỏ qua an toàn các tệp đang được bài đăng sử dụng).
+  - **Sửa lỗi & tăng độ ổn định cài tự động FFmpeg 1 bấm:** Tự tìm kiếm file nhị phân đệ quy, tự cứu tệp từ thư mục tạm WinGet khi manifest `Gyan.FFmpeg.Essentials` 9.1 lỗi đường dẫn, fallback sang `Gyan.FFmpeg`, fallback tải trực tiếp bản zip từ `gyan.dev`, ẩn cửa sổ console và hiển thị chi tiết lỗi trực tiếp trên banner.
+  - **Sửa lỗi khôi phục sao lưu SQLite:** Giải phóng tham chiếu mượn trước khi chạy migration sau khi restore backup.
 - **Hoàn thiện trải nghiệm cho mọi người dùng (`v1.5.0`):**
   - **Lịch lặp lại (`DAILY` / `WEEKLY`) trên Cloud 24/7:** Tắt máy tính vẫn tự động đăng lại Story/bài theo ngày hoặc thứ đã chọn; tự giữ media R2 cho lượt kế tiếp và xóa sạch khi hủy bài; giới hạn công bằng 100 bài tạo/24h mỗi thiết bị.
   - **Cài đặt FFmpeg 1 bấm ngay trong Thư viện Media:** Máy Windows trắng tinh không cần gõ lệnh — bấm nút là tự cài qua WinGet (kèm link tải thủ công dự phòng).
@@ -70,10 +74,10 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Hướng dẫn cài đặt (Người dùng cuối)
-1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.5.0`)**:
+1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.5.1`)**:
    - `instagram-bulk-publisher.exe` (chạy trực tiếp không cần cài đặt).
-   - `Instagram.Bulk.Publisher_1.5.0_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
-   - `Instagram.Bulk.Publisher_1.5.0_x64_en-US.msi` (bộ cài đặt MSI).
+   - `Instagram.Bulk.Publisher_1.5.1_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
+   - `Instagram.Bulk.Publisher_1.5.1_x64_en-US.msi` (bộ cài đặt MSI).
 2. Không cần cài Node.js, Rust hay bất kỳ công cụ lập trình nào.
 
 ---
@@ -100,10 +104,15 @@ Xem toàn bộ hướng dẫn từng bước bằng tiếng Việt tại: [HUONG
 2. Bật công tắc **Tự đẩy lên Cloud luôn khi bấm Áp dụng lịch** *(đã tự kích hoạt sẵn, không cần nhập key)* để tắt máy Windows vẫn tự đăng đúng giờ.
 3. Dùng tab **Lịch trực quan (Tuần / Tháng)** để kéo-thả đổi ngày nhanh, và tab **Lịch Đám mây** để dời lịch, thử lại hoặc hủy bài trên Cloud.
 
-### 5. Sao lưu & Phục hồi dữ liệu
+### 5. Quản lý Thư viện ảnh & video
+- Lọc nhanh theo tên/đường dẫn, loại tệp (`Ảnh` / `Video`) hoặc trạng thái (`Hợp lệ` / `Cảnh báo` / `Không đạt` / `Mất tệp`).
+- Tích ô checkbox trên từng thẻ hoặc bấm **Chọn tất cả / Bỏ chọn hết** rồi nhấn **Xóa đã chọn (X)** để gỡ hàng loạt khỏi thư viện SQLite (giữ nguyên tệp gốc trên máy, bỏ qua an toàn các tệp đang gắn vào bài đăng).
+- Sau khi cài FFmpeg, bấm **Kiểm tra tệp lỗi** để quét lại và tạo thumbnail cho các video MP4/MOV.
+
+### 6. Sao lưu & Phục hồi dữ liệu
 - Vào **Cài đặt → Sao lưu & Phục hồi dữ liệu** để xuất/phục hồi snapshot SQLite `.sqlite` (không xuất mã bí mật; đổi máy mới chỉ cần đăng nhập lại 1 lần).
 
-### 6. Tài liệu chi tiết khác
+### 7. Tài liệu chi tiết khác
 - Cấu hình Meta API & Media Adapter: [docs/META_API_SETUP.md](docs/META_API_SETUP.md) • [config.example.json](config.example.json)
 - Lịch sử thay đổi chi tiết: [CHANGELOG.md](CHANGELOG.md)
 

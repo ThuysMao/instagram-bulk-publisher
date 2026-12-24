@@ -1,4 +1,4 @@
-# Instagram Bulk Publisher (Windows Desktop v1.5.2)
+# Instagram Bulk Publisher (Windows Desktop v1.6.0)
 
 Phát triển bởi **ThuysMao** • Website: [thuysmao.com](https://thuysmao.com) • Copyright © 2026 ThuysMao.
 
@@ -7,10 +7,13 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Tính năng chính
+- **Tự căn chuẩn thay thế trực tiếp tệp gốc (`v1.6.0`):**
+  - Cả **Kiểm tra tệp lỗi** (tự động tuần tự) lẫn nút **Tự căn chuẩn IG** (thủ công) giờ đây xuất ra tệp tạm, kiểm tra hợp lệ rồi **đổi về đúng tên tệp gốc và xóa bản gốc để thay thế** (chuyển `.png → .jpg` / `.mov → .mp4` vẫn giữ nguyên tên gốc không thêm `_igfit`; tự khôi phục tệp gốc nếu ghi đè thất bại).
+  - Tự dọn thumbnail cũ không còn dùng và cập nhật trực tiếp bản ghi trong thư viện SQLite (không tạo thẻ trùng).
 - **Tự động căn chuẩn tuần tự khi Kiểm tra tệp lỗi (`v1.5.2`):**
   - Bấm **Kiểm tra tệp lỗi** trong **Thư viện ảnh & video** sẽ xử lý **từng ảnh/video một theo hàng đợi** (ảnh trước, video sau, có nghỉ ngắn giữa các tệp) kèm **thanh tiến trình trực tiếp, bộ đếm và nút Dừng**, giúp tránh nghẽn CPU/RAM và chống crash ứng dụng.
   - Tự động chạy **Auto-fit IG** cho ảnh lỗi/cảnh báo (nền trắng, nén JPEG < 8 MB, đảm bảo rộng ≥ 320px) và video cần chỉnh tỷ lệ hoặc > 300 MB (nền mờ `9:16` qua FFmpeg `-threads 2`, chạy ẩn không nháy cửa sổ đen); tự bỏ qua tệp thiếu, ảnh hỏng không giải mã được hoặc video quá ngắn (< 3s) / quá dài (> 15p).
-  - Cập nhật **tại chỗ** bản ghi trong thư viện SQLite sang bản `_igfit` (giữ nguyên tệp gốc trên ổ đĩa và không nhân đôi thẻ).
+  - Cập nhật **tại chỗ** bản ghi trong thư viện SQLite (kể từ `v1.6.0` sẽ giữ nguyên tên gốc và thay thế xóa bản gốc sau khi kiểm tra xong).
   - Chuyển toàn bộ thao tác phân tích & căn chuẩn ảnh/video sang `spawn_blocking` để giao diện luôn mượt không bị đơ.
 - **Quản lý Thư viện Media & Sửa cài FFmpeg (`v1.5.1`):**
   - **Chọn tất cả & Xóa hàng loạt trong Thư viện ảnh & video:** Bổ sung checkbox trên từng thẻ media, nút **Chọn tất cả / Bỏ chọn hết** theo đúng bộ lọc hiện tại (tìm kiếm / loại tệp / trạng thái), hiển thị số lượng đã chọn và hộp thoại xác nhận **Xóa đã chọn** (chỉ gỡ bản ghi khỏi thư viện SQLite, **không xóa tệp gốc trên ổ đĩa** và bỏ qua an toàn các tệp đang được bài đăng sử dụng).
@@ -50,7 +53,7 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
   - **Kho mẫu Caption (`Caption Templates`):** Lưu sẵn khung bài bán hàng/CTA/hook Reels (hỗ trợ Spintax `{A|B}` & `{index}`), bấm 1 nút chèn ngay.
   - **Kéo-thả trực tiếp từ Windows Explorer** vào Thư viện media hoặc hộp thoại Tạo bài / Tạo hàng loạt.
   - **Đăng lệch giờ giữa nhiều kênh (`Staggered Posting`):** Tự cộng lệch `+5`/`+10` phút giữa các tài khoản khi tạo bài đa kênh.
-  - **Tự căn chuẩn ảnh & video giữ tỉ lệ gốc (`Auto-fit IG`, không cắt mất):** Hỗ trợ cả **ảnh (`JPG/PNG`)** lẫn **video (`MP4/MOV` qua FFmpeg)** với 3 kiểu nền (**Nền mờ / Trắng / Đen**) và tùy chọn video (**Giữ nguyên tỉ lệ gốc** hoặc **Khung Reels `9:16` `1080×1920`**), tạo bản `_igfit` riêng giữ nguyên tệp gốc; toàn bộ khung xem trước trong app hiển thị `object-contain` không cắt ảnh/video.
+  - **Tự căn chuẩn ảnh & video giữ tỉ lệ gốc (`Auto-fit IG`, không cắt mất):** Hỗ trợ cả **ảnh (`JPG/PNG`)** lẫn **video (`MP4/MOV` qua FFmpeg)** với 3 kiểu nền (**Nền mờ / Trắng / Đen**) và tùy chọn video (**Giữ nguyên tỉ lệ gốc** hoặc **Khung Reels `9:16` `1080×1920`**), từ `v1.6.0` giữ nguyên tên gốc và tự xóa thay thế tệp gốc an toàn sau khi căn chuẩn thành công; toàn bộ khung xem trước trong app hiển thị `object-contain` không cắt ảnh/video.
 - **Tauri 2 + Rust Backend + SQLite WAL:** Dung lượng nhẹ, tiêu thụ RAM thấp, tách nhỏ từng trang (`React.lazy` + `Suspense`) mở app siêu nhanh, giao diện **co giãn chuẩn từ `1024×700` đến `1920px+`** (căn giữa cân đối, không chèn ép hay trống trải), thu nhỏ xuống System Tray vẫn chạy lịch nền.
 - **Lịch Đám mây 24/7 Pro (Tắt máy vẫn tự đăng):** Công tắc **Tự đẩy lên Cloud luôn khi bấm Áp dụng lịch**, hỗ trợ **Reels nặng tối đa 300 MB** qua R2 Multipart Upload (`10 MiB`/phần), **Dời lịch** & **Thử lại** trực tiếp trên bảng Cloud, mã hóa token **AES-256-GCM** và tự xóa token + file R2 ngay sau khi đăng xong hoặc hủy.
 - **Dịch đa thị trường & Bán hàng Indonesia (`VI → ID / EN / TH / MS`):**
@@ -80,10 +83,10 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Hướng dẫn cài đặt (Người dùng cuối)
-1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.5.2`)**:
+1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.6.0`)**:
    - `instagram-bulk-publisher.exe` (chạy trực tiếp không cần cài đặt).
-   - `Instagram.Bulk.Publisher_1.5.2_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
-   - `Instagram.Bulk.Publisher_1.5.2_x64_en-US.msi` (bộ cài đặt MSI).
+   - `Instagram.Bulk.Publisher_1.6.0_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
+   - `Instagram.Bulk.Publisher_1.6.0_x64_en-US.msi` (bộ cài đặt MSI).
 2. Không cần cài Node.js, Rust hay bất kỳ công cụ lập trình nào.
 
 ---
@@ -113,7 +116,7 @@ Xem toàn bộ hướng dẫn từng bước bằng tiếng Việt tại: [HUONG
 ### 5. Quản lý Thư viện ảnh & video
 - Lọc nhanh theo tên/đường dẫn, loại tệp (`Ảnh` / `Video`) hoặc trạng thái (`Hợp lệ` / `Cảnh báo` / `Không đạt` / `Mất tệp`).
 - Tích ô checkbox trên từng thẻ hoặc bấm **Chọn tất cả / Bỏ chọn hết** rồi nhấn **Xóa đã chọn (X)** để gỡ hàng loạt khỏi thư viện SQLite (giữ nguyên tệp gốc trên máy, bỏ qua an toàn các tệp đang gắn vào bài đăng).
-- Bấm **Kiểm tra tệp lỗi** để quét lại, tạo thumbnail còn thiếu cho video MP4/MOV và **tự căn chuẩn tuần tự từng ảnh/video một** theo chuẩn Instagram (hiển thị thanh tiến trình trực tiếp & nút **Dừng**; không xóa tệp gốc trên máy).
+- Bấm **Kiểm tra tệp lỗi** để quét lại, tạo thumbnail còn thiếu cho video MP4/MOV và **tự căn chuẩn tuần tự từng ảnh/video một** theo chuẩn Instagram (hiển thị thanh tiến trình trực tiếp & nút **Dừng**; giữ nguyên tên tệp và xóa bản gốc để thay thế an toàn sau khi căn chuẩn thành công).
 
 ### 6. Sao lưu & Phục hồi dữ liệu
 - Vào **Cài đặt → Sao lưu & Phục hồi dữ liệu** để xuất/phục hồi snapshot SQLite `.sqlite` (không xuất mã bí mật; đổi máy mới chỉ cần đăng nhập lại 1 lần).

@@ -1,4 +1,4 @@
-# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.6.0)
+# HƯỚNG DẪN SỬ DỤNG — INSTAGRAM BULK PUBLISHER (v1.6.1)
 
 **Phát triển bởi:** ThuysMao ([thuysmao.com](https://thuysmao.com)) • Copyright © 2026 ThuysMao. All rights reserved.
 
@@ -7,6 +7,10 @@
 ---
 
 ## Cập nhật nổi bật gần đây
+- **v1.6.1 — Sửa lỗi kẹt hàng đợi `Đang chờ đăng` & ghi log từng bước thời gian thực:**
+  - Khôi phục tên dịch vụ **Windows Credential Manager (`InstagramBulkPublisher`)** tương thích trực tiếp với token đăng nhập và mã đồng bộ Cloud 24/7 từ bản `v1.5.0` gốc (kèm fallback đọc dữ liệu lưu ở `com.thuysmao.instagrambulkpublisher`).
+  - **Kiểm tra thử (Dry Run)** giờ tự kiểm tra xem Access Token có thực sự tồn tại trong Credential Manager hay không.
+  - Sửa triệt để lỗi nuốt lỗi khiến bài kẹt ở `Đang chờ đăng`: mọi bước `UPLOADING` / `PROCESSING` / `PUBLISHING` và lỗi đều hiện ngay trong **Nhật ký thực thi** và cập nhật chuẩn trạng thái hàng đợi.
 - **v1.6.0 — Căn chuẩn giữ nguyên tên gốc & tự xóa thay thế tệp gốc:**
   - Khi căn chuẩn bằng **Kiểm tra tệp lỗi** (tự động tuần tự) hoặc nút **Tự căn chuẩn IG** (thủ công), ứng dụng luôn xuất ra tệp tạm trước, xác minh hợp lệ rồi **đổi về đúng tên gốc và xóa tệp gốc** để thay thế (với `.png → .jpg` hoặc `.mov → .mp4` vẫn giữ nguyên tên tệp không thêm `_igfit`; nếu gặp lỗi hoặc tệp đang bị khóa sẽ tự khôi phục nguyên trạng tệp gốc).
   - Tự xóa thumbnail cũ không còn dùng và cập nhật trực tiếp bản ghi trong thư viện SQLite (không tạo thẻ trùng).

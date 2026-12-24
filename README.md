@@ -1,4 +1,4 @@
-# Instagram Bulk Publisher (Windows Desktop v1.6.0)
+# Instagram Bulk Publisher (Windows Desktop v1.6.1)
 
 Phát triển bởi **ThuysMao** • Website: [thuysmao.com](https://thuysmao.com) • Copyright © 2026 ThuysMao.
 
@@ -7,6 +7,10 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Tính năng chính
+- **Sửa lỗi kẹt hàng đợi `Đang chờ đăng` & nhật ký theo thời gian thực (`v1.6.1`):**
+  - Đồng bộ lại tên dịch vụ **Windows Credential Manager (`InstagramBulkPublisher`)** tương thích hoàn toàn với bản `v1.5.0` gốc (kèm fallback đọc dữ liệu cũ từ `com.thuysmao.instagrambulkpublisher`), giữ nguyên token Instagram và khóa Cloud 24/7 không cần đăng nhập lại.
+  - Không còn nuốt lỗi khi kiểm tra trước khi tải lên: **Kiểm tra thử (Dry Run)** tự phát hiện thiếu token; các bài lỗi sẽ tự chuyển `Thất bại` kèm thông báo rõ ràng trong **Nhật ký thực thi**.
+  - Ghi log thời gian thực từng bước (`UPLOADING` / `PROCESSING` / `PUBLISHING` / `ERROR`) và cập nhật chuẩn trạng thái tác vụ trong hàng đợi.
 - **Tự căn chuẩn thay thế trực tiếp tệp gốc (`v1.6.0`):**
   - Cả **Kiểm tra tệp lỗi** (tự động tuần tự) lẫn nút **Tự căn chuẩn IG** (thủ công) giờ đây xuất ra tệp tạm, kiểm tra hợp lệ rồi **đổi về đúng tên tệp gốc và xóa bản gốc để thay thế** (chuyển `.png → .jpg` / `.mov → .mp4` vẫn giữ nguyên tên gốc không thêm `_igfit`; tự khôi phục tệp gốc nếu ghi đè thất bại).
   - Tự dọn thumbnail cũ không còn dùng và cập nhật trực tiếp bản ghi trong thư viện SQLite (không tạo thẻ trùng).
@@ -83,10 +87,10 @@ Phần mềm Windows Desktop giúp quản lý, kiểm tra thông số, dịch đ
 ---
 
 ## Hướng dẫn cài đặt (Người dùng cuối)
-1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.6.0`)**:
+1. Tải **1 trong 3 file** từ trang **GitHub Releases (`v1.6.1`)**:
    - `instagram-bulk-publisher.exe` (chạy trực tiếp không cần cài đặt).
-   - `Instagram.Bulk.Publisher_1.6.0_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
-   - `Instagram.Bulk.Publisher_1.6.0_x64_en-US.msi` (bộ cài đặt MSI).
+   - `Instagram.Bulk.Publisher_1.6.1_x64-setup.exe` (bộ cài đặt NSIS tạo shortcut Desktop/Start Menu).
+   - `Instagram.Bulk.Publisher_1.6.1_x64_en-US.msi` (bộ cài đặt MSI).
 2. Không cần cài Node.js, Rust hay bất kỳ công cụ lập trình nào.
 
 ---
